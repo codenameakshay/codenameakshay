@@ -10,15 +10,15 @@
     "secure_content": "3.1.1"
   },
   "downloads": {
-    "ai_sdk_dart": 576,
-    "ai_sdk_flutter_ui": 188,
-    "dart_tui": 5504,
-    "dart_minify": 61,
-    "beui": 339,
+    "ai_sdk_dart": 597,
+    "ai_sdk_flutter_ui": 195,
+    "dart_tui": 5436,
+    "dart_minify": 67,
+    "beui": 338,
     "flutter_floating_bottom_bar": 15836,
-    "async_wallpaper": 1865,
+    "async_wallpaper": 1843,
     "secure_content": 1457
   },
   "prism_stars": 681,
-  "contributions": 25761
+  "contributions": 25944
 }
