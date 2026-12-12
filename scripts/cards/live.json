@@ -10,15 +10,15 @@
     "secure_content": "3.1.1"
   },
   "downloads": {
-    "ai_sdk_dart": 612,
-    "ai_sdk_flutter_ui": 197,
-    "dart_tui": 6256,
-    "dart_minify": 75,
-    "beui": 228,
-    "flutter_floating_bottom_bar": 15377,
-    "async_wallpaper": 980,
-    "secure_content": 1577
+    "ai_sdk_dart": 614,
+    "ai_sdk_flutter_ui": 200,
+    "dart_tui": 6191,
+    "dart_minify": 77,
+    "beui": 234,
+    "flutter_floating_bottom_bar": 15379,
+    "async_wallpaper": 936,
+    "secure_content": 1555
   },
-  "prism_stars": 683,
-  "contributions": 27742
+  "prism_stars": 684,
+  "contributions": 27920
 }
