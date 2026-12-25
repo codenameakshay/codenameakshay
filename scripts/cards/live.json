@@ -1,7 +1,7 @@
 {
   "versions": {
-    "ai_sdk_dart": "3.3.1",
-    "ai_sdk_flutter_ui": "3.3.1",
+    "ai_sdk_dart": "4.0.0",
+    "ai_sdk_flutter_ui": "4.0.0",
     "dart_tui": "3.7.0",
     "dart_minify": "0.2.1",
     "beui": "4.0.0",
@@ -10,15 +10,15 @@
     "secure_content": "3.1.2"
   },
   "downloads": {
-    "ai_sdk_dart": 512,
+    "ai_sdk_dart": 527,
     "ai_sdk_flutter_ui": 164,
-    "dart_tui": 5496,
-    "dart_minify": 91,
-    "beui": 179,
-    "flutter_floating_bottom_bar": 14899,
-    "async_wallpaper": 1125,
-    "secure_content": 1657
+    "dart_tui": 5419,
+    "dart_minify": 83,
+    "beui": 170,
+    "flutter_floating_bottom_bar": 15277,
+    "async_wallpaper": 1146,
+    "secure_content": 1658
   },
   "prism_stars": 685,
-  "contributions": 31631
+  "contributions": 32662
 }
