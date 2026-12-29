@@ -29,6 +29,7 @@ rows = [
     "".join(img(f"chip-{n}", 0) for n in ("portfolio", "linkedin", "x", "email")),
     "".join(img(f"stat-{i}", 210) for i in (1, 2, 3, 4)),
     "<h2>Products</h2>",
+    img("product-splitfast", 840),
     img("product-hermes", 420) + img("product-rentaikey", 210) + img("product-prism", 210),
     img("product-odin", 210) + img("product-pokerface", 210) + img("product-hashstudios", 420),
     "<h2>Packages</h2>",
