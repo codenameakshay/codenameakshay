@@ -37,9 +37,12 @@ LIVE_FILE = ROOT / "scripts" / "cards" / "live.json"
 
 WIDE_PRODUCTS = {"hermes", "hashstudios"}
 
+# the full-width card above the product grid: name, description, domain
+SPLITFAST = ("SplitFast", "Type “Dinner 60 with Sam” and confirm the split. The AI expense splitter I build at Leverage Life Labs. On the App Store and Google Play.", "splitfast.ai")
+
 PRODUCTS = [
     # key, name, description, domain, href
-    ("hermes", "Hermes", "Managed hosting for AI agents. One-click deploys to Telegram, Discord and Slack. Bootstrapped, with real customers.", "deploy-hermes.com", "https://deploy-hermes.com"),
+    ("hermes", "Hermes", "A hosted workspace for squads of AI agents that ask before anything that matters. Bootstrapped, with real customers.", "deploy-hermes.com", "https://deploy-hermes.com"),
     ("rentaikey", "Rent AI Key", "Rent real keyboard keys as time-slotted links. Yes, really.", "rentaikey.com", "https://rentaikey.com"),
     ("prism", "Prism", "Open-source Flutter wallpapers app. 300K+ installs since 2020.", "prismwalls.com", "https://github.com/Hash-Studios/Prism"),
     ("odin", "odin", "Open-source file sharing, AES-256 encrypted end to end.", "github.com/odinapp", "https://github.com/odinapp/odin"),
@@ -49,7 +52,7 @@ PRODUCTS = [
 
 PACKAGES = [
     # key, pub.dev name, description
-    ("ai_sdk_dart", "ai_sdk_dart", "Vercel AI SDK v6 for Dart. Streaming, tools and MCP."),
+    ("ai_sdk_dart", "ai_sdk_dart", "One API for AI models in Dart. Streaming, tools and MCP."),
     ("ai_sdk_flutter_ui", "ai_sdk_flutter_ui", "Flutter controllers and widgets for streaming AI chat."),
     ("dart_tui", "dart_tui", "Elm-style terminal UIs for Dart. A Bubble Tea port."),
     ("dart_minify", "dart_minify", "Context packing and structured edits for Dart agents."),
@@ -282,7 +285,7 @@ def hero(theme: str) -> str:
     c.add(f'<g class="r r3"><rect x="{x}" y="146" width="{pw:.0f}" height="30" rx="15" fill="{t["accent_soft"]}"/>')
     c.text(x + 14, 166, label, 13, 500, t["accent_text"])
     c.add("</g>")
-    c.text(x, 226, "Building a fintech app at a stealth startup. Previously at CRED.", 13, 500, t["text3"], cls="r r4")
+    c.text(x, 226, "Building SplitFast, an AI expense splitter, at Leverage Life Labs. Previously at CRED.", 13, 500, t["text3"], cls="r r4")
     c.style(rise_css(4))
 
     # a phone filling a 7-day streak, then popping the reward badge: the kind of motion I shipped at CRED
@@ -379,6 +382,51 @@ def sheen(c: Card, gid: str):
     return f"url(#{gid})"
 
 
+def splitfast(theme: str) -> str:
+    c = Card(theme, GRID, 200)
+    t = c.t
+    name, desc, domain = SPLITFAST
+    c.text(40, 72, name, 26, 700, t["text"], tracking=-0.7)
+    for i, line in enumerate(wrap(desc, 400, 14, 400, max_lines=3)):
+        c.text(40, 100 + i * 20, line, 14, 400, t["text2"])
+    c.text(40, 168, domain, 11, 500, t["text3"])
+
+    # one typed sentence becomes a split, then gets confirmed
+    x, y, mw, mh = 500, 16, GRID - 516, 168
+    cid = c.clip(x, y, mw, mh, 14)
+    c.add(f'<g clip-path="url(#{cid})"><rect x="{x}" y="{y}" width="{mw}" height="{mh}" fill="{t["tile"]}"/>')
+    msg = "Dinner 60 with Sam"
+    bw = FONTS.measure(msg, 500, 13) + 32
+    c.add(f'<g class="msg"><rect x="{x + 28}" y="{y + 67}" width="{bw:.0f}" height="34" rx="17" fill="{t["accent"]}"/>')
+    c.text(x + 44, y + 88.5, msg, 13, 500, t["on_accent"])
+    c.add("</g>")
+    sx, sy, sw = x + mw - 232, y + 18, 208
+    c.add(f'<g class="split"><rect x="{sx}" y="{sy}" width="{sw}" height="132" rx="14" fill="{t["surface"]}" stroke="{t["tile2"]}"/>')
+    for i, (who, amount) in enumerate((("Dinner", "$60"), ("You", "$30"), ("Sam", "$30"))):
+        ry, weight = sy + 26 + i * 24, 400 if i else 600
+        fill = t["text2"] if i else t["text"]
+        if i:
+            c.add(f'<circle cx="{sx + 22}" cy="{ry - 4}" r="7" fill="{t["tile3"]}"/>')
+        c.text(sx + (36 if i else 16), ry, who, 13, weight, fill)
+        c.text(sx + sw - 16, ry, amount, 13, weight, fill, anchor="end")
+    by, mid = sy + 92, sx + sw / 2
+    c.add(f'<rect x="{sx + 12}" y="{by}" width="{sw - 24}" height="28" rx="14" fill="{t["tile2"]}"/>')
+    c.add('<g class="ask">')
+    c.text(mid, by + 18.5, "Confirm", 12, 600, t["text"], anchor="middle")
+    c.add(f'</g><g class="ok"><rect x="{sx + 12}" y="{by}" width="{sw - 24}" height="28" rx="14" fill="{t["accent"]}"/>'
+          f'<path d="M{mid - 7},{by + 14} l5,5 l10,-10" fill="none" stroke="{t["on_accent"]}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>')
+    c.add("</g></g>")
+    c.style(
+        ".msg{animation:msg 7s $OUT infinite}.split{animation:split 7s $OUT infinite}"
+        ".ask{animation:ask 7s $OUT infinite}.ok{animation:ok 7s $OUT infinite}"
+        "@keyframes msg{0%,4%{opacity:0;transform:translateY(12px)}12%,90%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}"
+        "@keyframes split{0%,20%{opacity:0;transform:translateY(12px)}30%,90%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}"
+        "@keyframes ask{0%,48%{opacity:1}51%,100%{opacity:0}}"
+        "@keyframes ok{0%,51%{opacity:0}56%,100%{opacity:1}}"
+    )
+    return c.render()
+
+
 def hermes_motif(c: Card, w: int):
     t = c.t
     x, y, mw, mh = panel(c, w)
@@ -390,7 +438,7 @@ def hermes_motif(c: Card, w: int):
     sx, sy = bx + 96, by + 14
     px = x + mw - 150
     c.style(".ln{animation:7s $INOUT infinite}.on{animation:7s $OUT infinite}")
-    for i, name in enumerate(("Telegram", "Discord", "Slack")):
+    for i, name in enumerate(("Telegram", "Slack", "Email")):
         py = y + 14 + i * 28
         cy = py + 12
         c.add(f'<path class="ln ln{i}" d="M{sx},{sy} C{sx + 70},{sy} {px - 70},{cy} {px},{cy}" fill="none" stroke="{t["text3"]}" '
@@ -838,6 +886,7 @@ def build(live: dict):
         out("hero", theme, hero(theme))
         for i, (value, label) in enumerate(stats):
             out(f"stat-{i + 1}", theme, stat(theme, value, label, i))
+        out("product-splitfast", theme, splitfast(theme))
         for key, name, desc, domain, _ in PRODUCTS:
             out(f"product-{key}", theme, product(theme, key, name, desc, domain, wide=(key in WIDE_PRODUCTS)))
         for key, name, desc in PACKAGES:
