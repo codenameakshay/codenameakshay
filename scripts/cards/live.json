@@ -6,19 +6,19 @@
     "dart_minify": "0.2.1",
     "beui": "4.1.0",
     "flutter_floating_bottom_bar": "4.0.0",
-    "async_wallpaper": "3.8.2",
+    "async_wallpaper": "3.9.1",
     "secure_content": "3.1.2"
   },
   "downloads": {
-    "ai_sdk_dart": 639,
-    "ai_sdk_flutter_ui": 375,
-    "dart_tui": 5287,
-    "dart_minify": 84,
-    "beui": 221,
-    "flutter_floating_bottom_bar": 15366,
-    "async_wallpaper": 1422,
-    "secure_content": 1563
+    "ai_sdk_dart": 622,
+    "ai_sdk_flutter_ui": 386,
+    "dart_tui": 5142,
+    "dart_minify": 88,
+    "beui": 225,
+    "flutter_floating_bottom_bar": 15127,
+    "async_wallpaper": 1524,
+    "secure_content": 1522
   },
   "prism_stars": 687,
-  "contributions": 36758
+  "contributions": 37104
 }
