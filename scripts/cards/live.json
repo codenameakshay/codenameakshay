@@ -11,14 +11,14 @@
   },
   "downloads": {
     "ai_sdk_dart": 550,
-    "ai_sdk_flutter_ui": 380,
-    "dart_tui": 4941,
-    "dart_minify": 81,
-    "beui": 269,
-    "flutter_floating_bottom_bar": 15934,
-    "async_wallpaper": 1562,
-    "secure_content": 1747
+    "ai_sdk_flutter_ui": 381,
+    "dart_tui": 4993,
+    "dart_minify": 78,
+    "beui": 279,
+    "flutter_floating_bottom_bar": 15998,
+    "async_wallpaper": 1746,
+    "secure_content": 1712
   },
   "prism_stars": 689,
-  "contributions": 37520
+  "contributions": 37795
 }
